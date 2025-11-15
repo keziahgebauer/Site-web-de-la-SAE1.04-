@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Rapport de SAE</title>
+    <link rel="stylesheet" type="text/css" href="assets/css/style.css">
+</head>
+<body>
+<header>
+    <nav>
+        <ul class="lien_nav">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="mission1.html">Mission 1</a></li>
+            <li><a href="mission2.html">Mission 2</a></li>
+            <li><a href="mission3.html">Mission 3</a></li>
+            <li><a href="conclusion.html">Conclusion</a></li>
+        </ul>
+    </nav>
+</header>
+<main class="main-content">
+    <div class="mission2div">
+        <h1>Mission 2</h1>
+        <h2>Dans cette mission, KDou a changé de logiciel pour héberger sa BDD ; il utilise
+            maintenant Access afin de pouvoir réaliser des requêtes en <strong>low-code.</strong></h2>
+        <br>
+        <p>Ce changement de logiciel est une <strong>avancée</strong>, car il permet de maintenir une BDD sans
+            incohérence et de trouver les informations que l'on recherche.</p>
+        <h2>Il est plus simple de retrouver un fournisseur : </h2>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                <tr>
+                    <th>N°</th>
+                    <th>Société</th>
+                    <th>Contact</th>
+                    <th>Fonction</th>
+                    <th>Adresse</th>
+                    <th>Ville</th>
+                    <th>Région</th>
+                    <th>Code postal</th>
+                    <th>Pays</th>
+                    <th>Téléphone</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Le Panier du Coin</td>
+                    <td>Jean-Guy Lauzon</td>
+                    <td>Directeur du marketing</td>
+                    <td>2960 Rue St. Laurent</td>
+                    <td>Montréal</td>
+                    <td>Québec</td>
+                    <td>H1J 1C3</td>
+                    <td>Canada</td>
+                    <td>(514) 555-9022</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <h3>En plus d'avoir le nom du fournisseur, on
+            retrouve <strong>toutes les informations qui lui sont attachées</strong> grâce à la requête suivante :</h3>
+
+        <p>SELECT Fournisseur.*
+            <br>
+            FROM Fournisseur
+            <br>
+            WHERE Contact ="Jean-Guy Lauzon"
+            <br>
+            ORDER BY 1;
+        </p>
+    </div>
+</main>
+<footer>
+    <p>&copy; 2025 Rapport de SAE - Tous droits réservés</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,307 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Stack+Sans+Headline:wght@200..700&display=swap');
+
+:root {
+    --pcolor : #3e3eb0
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    height: 100%;
+}
+
+body {
+    background-color: #3f3e3e;
+    color: #ffffff;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header avec délimitation */
+header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 10%;
+    border-bottom: 4px solid var(--pcolor);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+header > li, header a {
+    font-size: 20px;
+    font-family: "Stack Sans Headline", sans-serif;
+    text-decoration: none;
+    color: white;
+    text-shadow: 2px 2px 15px black;
+}
+
+.lien_nav {
+    list-style: none;
+}
+
+.lien_nav li {
+    display: inline-block;
+    padding: 0 20px;
+}
+
+.lien_nav a {
+    transition: all 0.3s ease 0.1s;
+}
+
+.lien_nav a:hover {
+    color: var(--pcolor);
+    text-shadow: -4px -4px 15px black;
+}
+
+/* Footer avec délimitation */
+footer {
+    background-color: #3f3e3e;
+    color: white;
+    text-align: center;
+    padding: 30px 10%;
+    border-top: 4px solid var(--pcolor);
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.2);
+    font-family: "Stack Sans Headline", sans-serif;
+}
+
+footer p {
+    margin: 10px 0;
+    color: white;
+    text-shadow: 2px 2px 5px black;
+}
+
+footer a {
+    color: white;
+    text-decoration: underline;
+    transition: all 0.3s ease;
+}
+
+footer a:hover {
+    color: var(--pcolor);
+}
+
+/* Contenu principal */
+.main-content {
+    flex: 1;
+    padding-bottom: 50px;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+div {
+    font-family: "Playfair Display", sans-serif;
+    color: #ffffff;
+    text-shadow: 2px 2px 1px black;
+}
+
+/* Conteneurs de contenu limités en largeur */
+.mission1div, .mission2div, .mission3div, .intro, .conclusion {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* Sections individuelles dans mission3 */
+#request1, #request2, #request3 {
+    scroll-margin-top: 20px;
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#request1 {
+    margin-top: 100vh;
+}
+
+#request2, #request3 {
+    margin-top: 50px;
+}
+
+.intro, .mission2div h3 {
+    text-align: center;
+    font-size: 30px;
+}
+
+.intro h4 {
+    text-align: center;
+    font-size: 20px;
+}
+
+div > h1 {
+    font-size: 70px;
+    margin: 20px 20px;
+    text-align: center;
+}
+
+div > h2 {
+    font-size: 40px;
+    margin: 10px 10px;
+    text-align: center;
+}
+
+.mission1div h2, .mission2div h2 {
+    font-size: 40px;
+}
+
+.conclusion h2 {
+    font-size: 30px
+}
+
+.mission1div, .mission2div p {
+    font-size: 20px;
+}
+
+.mission3div li, .mission3div a {
+    font-family: "Playfair Display", sans-serif;
+    font-size: 20px;
+    text-decoration: none;
+    color: var(--pcolor);
+    text-shadow: 2px 2px 15px black;
+}
+
+.requestlist {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    justify-content: center;
+    margin: 10px 10px;
+}
+
+.requestlist li {
+    font-size: 60px;
+    font-weight: 600;
+    list-style: none;
+    text-align: center;
+}
+
+.requestlist a {
+    transition: all 0.3s ease 0.1s;
+}
+
+.requestlist a:hover {
+    color: #2a2a7d;
+    text-decoration: underline;
+    text-shadow: -4px -4px 20px black;
+}
+
+/* Responsive pour les tableaux */
+@media (max-width: 768px) {
+    table {
+        font-size: 12px;
+    }
+
+    th, td {
+        padding: 5px;
+    }
+
+    /* Permet le scroll horizontal sur petits écrans */
+    .table-wrapper {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+/* Responsive pour le header */
+@media (max-width: 768px) {
+    header {
+        padding: 20px 5%;
+    }
+
+    .lien_nav li {
+        padding: 0 10px;
+    }
+
+    header > li, header a {
+        font-size: 16px;
+    }
+}
+
+/* Responsive pour les sections */
+@media (max-width: 768px) {
+    .mission1div, .mission2div, .mission3div, .intro, .conclusion {
+        padding: 20px 15px;
+    }
+
+    #request1, #request2, #request3 {
+        padding: 20px 15px;
+    }
+
+    .main-content {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    /* Tailles de texte réduites sur mobile */
+    div > h1 {
+        font-size: 40px;
+    }
+
+    div > h2 {
+        font-size: 28px;
+    }
+
+    .mission1div h2, .mission2div h2 {
+        font-size: 28px;
+    }
+
+    .requestlist li {
+        font-size: 35px;
+    }
+
+    .intro, .mission2div h3 {
+        font-size: 24px;
+    }
+
+    .intro h4 {
+        font-size: 18px;
+    }
+}
+
+table, table * {
+    text-shadow: none;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    background-color: transparent;
+    margin: 20px 0;
+}
+
+th {
+    background-color: #f0f0f0;
+    padding: 10px;
+    border: 1px solid #ddd;
+    font-weight: 600;
+    color: black;
+    text-shadow: none;
+    text-align: center;
+}
+
+td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    background-color: white;
+    color: black;
+}
+
+/* Style pour les paragraphes et textes */
+p, h1, h2, h3, h4 {
+    color: #ffffff;
+}
+
+strong {
+    color: var(--pcolor);
+}

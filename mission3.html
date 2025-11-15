@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Rapport de SAE</title>
+    <link rel="stylesheet" type="text/css" href="assets/css/style.css">
+</head>
+<body>
+<header>
+    <nav>
+        <ul class="lien_nav">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="mission1.html">Mission 1</a></li>
+            <li><a href="mission2.html">Mission 2</a></li>
+            <li><a href="mission3.html">Mission 3</a></li>
+            <li><a href="conclusion.html">Conclusion</a></li>
+        </ul>
+    </nav>
+</header>
+<main class="main-content">
+    <div class="mission3div">
+        <h1>Mission 3</h1>
+        <h2>Pour cette dernière mission, il nous a été demandé des cas plus <strong>concrets</strong> afin de tester
+            la BDD. En effet, il nous a été demandé de réaliser certaines requêtes en langage <strong>SQL.</strong></h2>
+        <ul class="requestlist">
+            <li><a href="#request1">Requête 1</a></li>
+            <li><a href="#request2">Requête 2</a></li>
+            <li><a href="#request3">Requête 3</a></li>
+        </ul>
+        <div id="request1">
+            <h1>Requête 1 :</h1>
+            <p>Lister les produits qui n'ont été commandés qu'une seule fois ou pas du tout cette
+                année.</p>
+            <h2>Intérêt</h2>
+            <p>Cette requête permet à KDou d'identifier les références peu demandées, afin de
+                repenser son catalogue et réduire le gaspillage ou le stockage inutile, améliorant ainsi la
+                rentabilité et la durabilité. </p>
+            <h2>SQL</h2>
+            <p>SELECT P.NomProd, COUNT (DC.RefProd)
+                <br>
+                FROM Produit P LEFT JOIN (Commande C RIGHT JOIN DetailCommande DC ON
+                C.NumCommande = DC.NumCommande) ON P.RefProd = DC.RefProd
+                <br>
+                GROUP BY P.NomProd
+                <br>
+                HAVING COUNT(DC.RefProd) <= 1;  </p>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>NomProduit</th>
+                        <th>Expr1001</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr><td>Beer native</td><td>0</td></tr>
+                    <tr><td>Blue Wine</td><td>0</td></tr>
+                    <tr><td>Bratislava Vodka</td><td>0</td></tr>
+                    <tr><td>Cachaça Mikala</td><td>0</td></tr>
+                    <tr><td>Cachaça zuavio</td><td>0</td></tr>
+                    <tr><td>Calvanelle</td><td>0</td></tr>
+                    <tr><td>Chocolado Aquim</td><td>0</td></tr>
+                    <tr><td>Cidre brut de Saint Lô</td><td>0</td></tr>
+                    <tr><td>CocaChina</td><td>0</td></tr>
+                    <tr><td>CocaNet</td><td>0</td></tr>
+                    <tr><td>Dea Surströmming</td><td>0</td></tr>
+                    <tr><td>Guaraná Marvesa</td><td>0</td></tr>
+                    <tr><td>Jus Agava</td><td>0</td></tr>
+                    <tr><td>Jus d'érable d'or</td><td>0</td></tr>
+                    <tr><td>Jus Kiwina</td><td>0</td></tr>
+                    <tr><td>Kanelbullar Stock</td><td>0</td></tr>
+                    <tr><td>knäckebrod Kala</td><td>0</td></tr>
+                    <tr><td>Laksa Paste</td><td>0</td></tr>
+                    <tr><td>LimoCoca</td><td>0</td></tr>
+                    <tr><td>Limon Lux</td><td>0</td></tr>
+                    <tr><td>Limonadystel</td><td>0</td></tr>
+                    <tr><td>linonade citronellanonella</td><td>0</td></tr>
+                    <tr><td>Louisiana Coca</td><td>0</td></tr>
+                    <tr><td>Pâté de Campagne au Pommeau</td><td>0</td></tr>
+                    <tr><td>Rhum martini Cubano</td><td>0</td></tr>
+                    <tr><td>Rouge sang</td><td>0</td></tr>
+                    <tr><td>Sambal Chilli Sauce</td><td>0</td></tr>
+                    <tr><td>Siropa Fraisea</td><td>0</td></tr>
+                    <tr><td>Sugar bleu blanc</td><td>0</td></tr>
+                    <tr><td>Terrine Andouilloux</td><td>0</td></tr>
+                    <tr><td>Vbeer</td><td>0</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h2>Description</h2>
+            <p>On a relié les tables Commande et DetailCommande à travers le Numero de commande
+                puis on a relié la table Produit à la table DetailCommande à travers la Reference des
+                Produits. Ensuite, <strong>nous avons regroupé</strong> les résultats par nom de produits et avons
+                <strong>vérifié</strong> que les seuls résultats affichés sont les produits <strong>commandés 1 fois ou moins.</strong></p>
+        </div>
+        <div id="request2">
+            <h1>Requête 2 :</h1>
+            <p>Voir quel pays ne <strong>fournit</strong> aucun produit.</p>
+            <h2>Intérêt</h2>
+            <p>KDou pourra faire le <strong>tri</strong> dans sa base de <strong>données</strong> afin <strong>de ne garder que les pays</strong> qui <strong>lui
+                fournissent</strong> des produits.</p>
+            <h2>SQL</h2>
+            <p>SELECT P.PaysFR, P.PaysEN
+                <br>
+                FROM Pays AS P LEFT JOIN Fournisseur AS F ON F.NoPays = P.NoPays
+                <br>
+                WHERE F.NoPays IS NULL;</p>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>PaysFR</th>
+                        <th>PaysEN</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr><td>Autriche</td><td>Austria</td></tr>
+                    <tr><td>Belgique</td><td>Belgium</td></tr>
+                    <tr><td>Bulgarie</td><td>Bulgaria</td></tr>
+                    <tr><td>Chypre</td><td>Cyprus</td></tr>
+                    <tr><td>Croatie</td><td>Croatia</td></tr>
+                    <tr><td>Estonie</td><td>Estonia</td></tr>
+                    <tr><td>Grèce</td><td>Greece</td></tr>
+                    <tr><td>Hongrie</td><td>Hungary</td></tr>
+                    <tr><td>Irlande</td><td>Ireland</td></tr>
+                    <tr><td>Lettonie</td><td>Latvia</td></tr>
+                    <tr><td>Lituanie</td><td>Lithuania</td></tr>
+                    <tr><td>Luxembourg</td><td>Luxembourg</td></tr>
+                    <tr><td>Malte</td><td>Malta</td></tr>
+                    <tr><td>Pologne</td><td>Poland</td></tr>
+                    <tr><td>Portugal</td><td>Portugal</td></tr>
+                    <tr><td>République tchèque</td><td>Czech Republic</td></tr>
+                    <tr><td>Roumanie</td><td>Romania</td></tr>
+                    <tr><td>Slovaquie</td><td>Slovakia</td></tr>
+                    <tr><td>Slovénie</td><td>Slovenia</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h2>Description</h2>
+            <p>On associe la table <strong>Pays</strong> avec celle des <strong>Fournisseurs</strong> afin de voir quels pays
+                <strong>fournissent</strong> des produits à KDou.</p>
+        </div>
+        <div id="request3">
+            <h1>Requête 3 :</h1>
+            <p>Voir quels produits sont les plus <strong>demandés/commandés.</strong></p>
+            <h2>Intérêt</h2>
+            <p>KDou pourra voir quels sont les produits qui marchent le mieux afin d'adapter sa
+                stratégie marketing.</p>
+            <h2>SQL</h2>
+            <p>SELECT COUNT(P.CodeCateg ) AS NbProduit, Cat.CodeCateg
+                <br>
+                FROM Produit AS P INNER JOIN Categorie AS Cat ON Cat.CodeCateg = P.CodeCateg
+                <br>
+                GROUP BY Cat.CodeCateg ;</p>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>NbProduit</th>
+                        <th>CodeCateg</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr><td>35</td><td>1</td></tr>
+                    <tr><td>14</td><td>2</td></tr>
+                    <tr><td>15</td><td>3</td></tr>
+                    <tr><td>10</td><td>4</td></tr>
+                    <tr><td>8</td><td>5</td></tr>
+                    <tr><td>8</td><td>6</td></tr>
+                    <tr><td>5</td><td>7</td></tr>
+                    <tr><td>14</td><td>8</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h2>Description</h2>
+            <p>On compte le nombre de <strong>produits</strong> qu'il y a par catégorie en associant la table <strong>Produit</strong>
+                avec celle des <strong>Catégories</strong> afin de voir quelles sont les <strong>catégories</strong> de produits qui se
+                vendent le mieux.</p>
+        </div>
+    </div>
+</main>
+<footer>
+    <p>&copy; 2025 Rapport de SAE - Tous droits réservés</p>
+</footer>
+</body>
+</html>
